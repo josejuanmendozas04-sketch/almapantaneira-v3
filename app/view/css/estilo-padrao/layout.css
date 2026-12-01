@@ -1,0 +1,505 @@
+.app-layout {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    background-color: var(--background-padrao);
+}
+
+/* =========== SIDEBAR =========== */
+.sidebar {
+    width: 220px;
+    min-width: 220px;
+    height: 100vh;
+    background-color: var(--branco-padrao);
+    border-right: 1px solid var(--cinza-borda);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+}
+
+.logo,
+.logo-bottom {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 0 20px;
+}
+
+.logo img,
+.logo-bottom img {
+    width: 150px;
+    height: auto;
+}
+
+.menu {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.divnav {
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.borderButtons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 5px;
+    padding: 11px 18px;
+    border-radius: 8px;
+    color: #303030;
+    font-size: 15px;
+    transition: background-color .3s ease, transform .2s ease;
+}
+
+.borderButtons:hover,
+.borderButtons.active {
+    background-color: #116a094a;
+    transform: translateY(-2px);
+    font-weight: bold;
+    
+}
+
+/* ==========================================================================
+   Flyout Sidebar Menu
+   ========================================================================== */
+
+/* Garante que o submenu se posicione em relação a este bloco */
+.menu-item {
+    position: relative;
+    width: 100%;
+}
+
+/* Estado inicial escondido do submenu */
+.flyout-menu {
+    position: absolute;
+    left: calc(100% + 12px);
+    /* Empurra para fora da sidebar (à direita) */
+    top: 0;
+    width: 200px;
+    background-color: var(--branco-padrao);
+    border: 1px solid var(--cinza-borda);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    /* Esconde com opacidade e pointer-events para permitir transições suaves */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(10px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+    z-index: 999;
+    /* Fica acima do conteúdo principal */
+}
+
+.sidebar:has(.menu-item.active) {
+    z-index: 1000;
+}
+
+/* Links de dentro do flyout */
+.flyout-menu a {
+    padding: 10px 14px;
+    color: #303030;
+    text-decoration: none;
+    font-size: 14px;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+/* Hover nos links internos do flyout */
+.flyout-menu a:hover {
+    background-color: #116a0915;
+    /* Um verde bem sutil */
+    color: var(--verde-padrao);
+    font-weight: bold;
+}
+
+/* EXIBE O FLYOUT AO PASSAR O MOUSE */
+
+.menu-item.active .flyout-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(5px);
+}
+
+/* ==========================================================================
+   Ajuste Responsivo (Para não quebrar no mobile)
+   ========================================================================== */
+@media (max-width: 900px) {
+    .menu-item {
+        width: auto;
+        /* Permite que os itens fiquem lado a lado no mobile */
+    }
+
+    /* Transforma o flyout em um dropdown comum no mobile para não sumir da tela */
+    .flyout-menu {
+        position: absolute;
+        left: 0;
+        top: 100%;
+        /* Aparece abaixo do botão */
+        width: 180px;
+        transform: translateY(5px);
+    }
+
+    .menu-item:hover .flyout-menu {
+        transform: translateY(5px);
+    }
+}
+
+.app-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+/* ================= HEADER ================= */
+
+.header {
+    width: 100%;
+    min-height: 65px;
+    background-color: var(--verde-padrao);
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    padding: 0 50px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* Links do header */
+.header-right > a,
+.dropbtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 14px;
+
+    color: #fff;
+    background: transparent;
+    border: none;
+
+    font-size: 14px;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transform: translateY(0);
+    transition: transform .3s ease;
+}
+
+/* Ícones */
+.header-right i {
+    
+    font-size: 16px;
+}
+
+/* Apenas sobe */
+.header-right > a:hover,
+.dropbtn:hover {
+    transform: translateY(-2px);
+}
+
+.header-right > a.active {
+    font-weight: 700;
+}
+
+/* ================= DROPDOWN ================= */
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+
+    min-width: 220px;
+
+    background: #fff;
+
+    border-radius: 8px;
+    overflow: hidden;
+
+    box-shadow: 0 6px 18px rgba(0,0,0,.15);
+
+    z-index: 999;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+.dropdown-content a {
+    display: block;
+
+    padding: 12px 18px;
+
+    color: #303030;
+    text-decoration: none;
+    font-size: 14px;
+
+    transition: background-color .2s ease;
+}
+
+.dropdown-content a:hover {
+    background-color: #116a094a;
+}
+/* ================= CONTEÚDO ================= */
+
+.main-content {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 24px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+.main-content > section:last-of-type {
+    margin-bottom: 0;
+}
+
+.main-content > footer {
+    margin-top: -9px;
+}
+
+.content-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.content-header h1 {
+    font-size: 2rem;
+    color: var(--preto-padrao);
+}
+
+.content-header p {
+    margin-top: 6px;
+    color: var(--cinza-texto);
+    font-size: .95rem;
+}
+
+/* ================= RESPONSIVO ================= */
+
+@media (max-width:900px){
+
+    .app-layout{
+        flex-direction:column;
+    }
+
+    .sidebar{
+        width:100%;
+        min-width:100%;
+        height:auto;
+        position:static;
+        gap:20px;
+    }
+
+    .divnav{
+        width:100%;
+        padding:0 20px;
+        flex-direction:row;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .header{
+        justify-content:center;
+        padding:14px 20px;
+    }
+
+    .header-right{
+        justify-content:center;
+        gap:10px;
+    }
+
+    .dropdown-content{
+        left:50%;
+        transform:translateX(-50%);
+    }
+}
+/* ==========================================================================
+   SIDEBAR RECOLHÍVEL
+   Botão no topo alterna a classe .recolhida na .sidebar.
+   Recolhida: só os ícones, sem logos; o conteúdo ganha o espaço.
+   ========================================================================== */
+
+.sidebar {
+    transition: width .25s ease, min-width .25s ease;
+}
+
+.sidebar.sem-transicao,
+.sidebar.sem-transicao * {
+    transition: none !important;
+}
+
+/* Expandida: botão flutua no canto, sem empurrar a logo */
+.sidebar-toggle {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid var(--cinza-borda);
+    border-radius: 8px;
+    background-color: var(--branco-padrao);
+    color: #555;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+.sidebar-toggle:hover {
+    background-color: #116a0915;
+    color: var(--verde-padrao);
+}
+
+.sidebar-toggle:focus-visible {
+    outline: 2px solid var(--verde-padrao);
+    outline-offset: 2px;
+}
+
+.sidebar-toggle i {
+    transition: transform .25s ease;
+}
+
+.menu-texto {
+    white-space: nowrap;
+}
+
+.borderButtons i {
+    font-size: 17px;
+    width: 20px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* Título dentro do submenu: só aparece com a sidebar recolhida */
+.flyout-titulo {
+    display: none;
+    padding: 6px 14px 8px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--cinza-borda);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--preto-padrao);
+}
+
+/* ---------- Estado recolhido ---------- */
+.sidebar.recolhida {
+    width: 72px;
+    min-width: 72px;
+    justify-content: flex-start;
+    gap: 24px;
+}
+
+/* Recolhida: botão entra no fluxo, centralizado acima dos ícones */
+.sidebar.recolhida .sidebar-toggle {
+    position: static;
+    align-self: center;
+}
+
+.sidebar.recolhida .sidebar-toggle i {
+    transform: rotate(180deg);
+}
+
+.sidebar.recolhida .logo,
+.sidebar.recolhida .logo-bottom,
+.sidebar.recolhida .menu-texto {
+    display: none;
+}
+
+.sidebar.recolhida .divnav {
+    width: 56px;
+}
+
+.sidebar.recolhida .borderButtons {
+    justify-content: center;
+    margin: 0;
+    padding: 12px 0;
+}
+
+.sidebar.recolhida .borderButtons:hover,
+.sidebar.recolhida .borderButtons.active {
+    transform: none;
+}
+
+.sidebar.recolhida .menu-item.active .borderButtons {
+    background-color: #116a094a;
+}
+
+.sidebar.recolhida .flyout-titulo {
+    display: block;
+}
+
+.sidebar.recolhida .flyout-menu {
+    left: calc(100% + 8px);
+}
+
+/* No celular a sidebar já vira barra no topo: sem botão e sem modo recolhido */
+@media (max-width: 900px) {
+    .sidebar-toggle {
+        display: none;
+    }
+
+    .sidebar.recolhida {
+        width: 100%;
+        min-width: 100%;
+        gap: 20px;
+    }
+
+    .sidebar.recolhida .logo,
+    .sidebar.recolhida .logo-bottom,
+    .sidebar.recolhida .menu-texto {
+        display: flex;
+    }
+
+    .sidebar.recolhida .menu-texto {
+        display: inline;
+    }
+
+    .sidebar.recolhida .divnav {
+        width: 100%;
+    }
+
+    .sidebar.recolhida .borderButtons {
+        padding: 11px 18px;
+    }
+
+    .sidebar.recolhida .flyout-titulo {
+        display: none;
+    }
+}

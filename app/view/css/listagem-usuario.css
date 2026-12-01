@@ -1,0 +1,20 @@
+#formFiltroUsuario .filter-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 24px 16px;
+}
+
+#formFiltroUsuario .filter-actions {
+    gap: 8px;
+}
+
+@media (max-width: 900px) {
+    #formFiltroUsuario .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #formFiltroUsuario .filter-actions {
+        justify-self: stretch;
+    }
+}

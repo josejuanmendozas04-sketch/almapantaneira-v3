@@ -1,0 +1,356 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #a8c1b3;
+}
+
+#principal {
+    width: 420px;
+    padding: 30px 43px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 2px 4px 12px 10px rgba(0, 0, 0, 0.2);
+    flex-direction: column;
+    background: #fdf9f9;
+    border-radius: 15px;
+}
+
+.logo {
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.logo img {
+    width: 150px;
+    height: auto;
+}
+
+.logo h1 {
+    color: green;
+    font-size: 1.5rem;
+    margin-top: 5px;
+}
+
+.form {
+    width: 100%;
+}
+
+/* Textos descritivos da tela de recuperação */
+.header-recuperacao {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.header-recuperacao h2 {
+    font-size: 1.2rem;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.header-recuperacao p {
+    font-size: 0.85rem;
+    color: #666;
+}
+
+.input {
+    margin-top: 4px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: .4rem;
+    padding-bottom: 10px;
+}
+
+.input label {
+    font-size: 0.95rem;
+    color: #333;
+    font-weight: 500;
+}
+
+.input input {
+    border-radius: 6px;
+    height: 42px;
+    padding-left: 8px;
+    background: #f0f0f0;
+    border: 1px solid rgb(221, 221, 221);
+    width: 100%;
+}
+
+.input input:focus {
+    outline: none;
+    border-color: var(--verde-padrao, #1E8138);
+    box-shadow: 0 0 0 3px rgba(30, 129, 56, 0.12);
+}
+
+.esqueceu-senha {
+    font-size: 13px;
+    text-align: end;
+    margin: 2px 0px;
+}
+
+.esqueceu-senha a {
+    color: #2f6b3e;
+    padding: 5px;
+    text-decoration: none;
+}
+
+/* Botão principal (Entrar / Enviar) */
+.entrar button {
+    width: 100%;
+    height: 42px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    cursor: pointer;
+    background-color: #2f6b3e;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.entrar button:hover {
+    background-color: #265833;
+}
+
+/* Botão Secundário / Voltar */
+.btn-voltar {
+    margin-top: 10px;
+    width: 100%;
+}
+
+.btn-voltar a {
+    text-decoration: none;
+}
+
+.btn-voltar button {
+    width: 100%;
+    height: 42px;
+    border: 1px solid #2f6b3e;
+    border-radius: 12px;
+    color: #2f6b3e;
+    cursor: pointer;
+    background-color: transparent;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.btn-voltar button:hover {
+    background-color: rgba(47, 107, 62, 0.05);
+}
+
+/* Caixa de aviso de alerta (Login) */
+.alert-warning {
+    display: none;
+    position: relative;
+    padding: 0.65rem 1rem;
+    margin-bottom: 15px;
+    border: 1px solid transparent;
+    border-radius: 0.25rem;
+    color: #856404;
+    background-color: #fff3cd;
+    border-color: #ffeeba;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.alert-warning.visivel {
+    display: block;
+}
+
+/* Rodapé de aviso na recuperação de senha */
+.exclamation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding-top: 15px;
+    color: #666;
+    font-size: 0.75rem;
+    text-align: left;
+}
+
+.exclamation svg {
+    flex-shrink: 0;
+    fill: #2f6b3e;
+}
+
+.exclamation a {
+    color: #2f6b3e;
+    font-weight: bold;
+}
+
+/* Caixa de aviso de sucesso (ex: senha alterada) */
+.alert-sucesso {
+    display: none;
+    padding: 0.65rem 1rem;
+    margin-bottom: 15px;
+    border: 1px solid #c3e6cb;
+    border-radius: 0.25rem;
+    color: #2f6b3e;
+    background-color: #e9f7ee;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.alert-sucesso.visivel {
+    display: block;
+}
+
+/* Campos do código de verificação (recuperação de senha) */
+.codigo-inputs {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 10px 0;
+}
+
+.codigo-inputs .input-codigo {
+    width: 52px;
+    height: 56px;
+    border-radius: 6px;
+    background: #f0f0f0;
+    border: 1px solid rgb(221, 221, 221);
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.codigo-inputs .input-codigo:focus {
+    outline: none;
+    border-color: var(--verde-padrao, #1E8138);
+    box-shadow: 0 0 0 3px rgba(30, 129, 56, 0.12);
+}
+
+/* Responsividade para dispositivos móveis */
+@media (max-width: 576px) {
+    #principal {
+        width: 90%;
+        max-width: 365px;
+        padding: 20px;
+    }
+
+    .codigo-inputs .input-codigo {
+        width: 44px;
+        height: 50px;
+        font-size: 1.3rem;
+    }
+}
+
+/* ==========================================================================
+   TEMA ALMA PANTANEIRA (telas de entrada)
+   Só aparência. Para voltar ao visual anterior, apague daqui até o fim
+   e a linha @import do topo.
+   ========================================================================== */
+
+* {
+    font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 24px 0;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.10) 0, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(255, 255, 255, 0.08) 0, transparent 45%),
+        linear-gradient(135deg, #2a8a4a 0%, #1f7a3f 45%, #134f29 100%);
+}
+
+#principal {
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 0 30px 70px rgba(8, 28, 22, 0.35);
+    padding: 36px 40px;
+}
+
+.logo h1 {
+    margin-top: 10px;
+    color: #1f7a3f;
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.header-recuperacao h2 {
+    color: #16211d;
+    font-weight: 800;
+}
+
+.header-recuperacao p,
+.exclamation {
+    color: #64706b;
+}
+
+.input label {
+    color: #2c3a35;
+    font-weight: 700;
+}
+
+.input input,
+.codigo-inputs .input-codigo {
+    border-radius: 11px;
+    background: #f6f9f8;
+    border: 1px solid #d6dfdb;
+}
+
+.input input {
+    padding-left: 14px;
+}
+
+.input input:focus,
+.codigo-inputs .input-codigo:focus {
+    background: #ffffff;
+    border-color: #1f7a3f;
+    box-shadow: 0 0 0 4px rgba(31, 122, 63, 0.12);
+}
+
+.esqueceu-senha a,
+.exclamation a {
+    color: #1f7a3f;
+    font-weight: 600;
+}
+
+.exclamation svg {
+    fill: #1f7a3f;
+}
+
+.entrar button {
+    height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1f7a3f 0%, #155c2f 100%);
+    box-shadow: 0 8px 20px rgba(31, 122, 63, 0.30);
+    letter-spacing: .01em;
+    transition: transform .15s ease, box-shadow .2s ease;
+}
+
+.entrar button:hover {
+    background: linear-gradient(135deg, #176331 0%, #114a26 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px rgba(31, 122, 63, 0.35);
+}
+
+.btn-voltar button {
+    border: 1.5px solid #1f7a3f;
+    color: #1f7a3f;
+}
+
+.btn-voltar button:hover {
+    background-color: #e9f7ee;
+}
+
+.alert-warning,
+.alert-sucesso {
+    border-radius: 11px;
+}

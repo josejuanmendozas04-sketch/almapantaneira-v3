@@ -1,0 +1,53 @@
+.form-field-list {
+    position: relative;
+}
+
+.form-field-list input.campo-invalido,
+.form-field-list input.campo-invalido:focus {
+    border-color: var(--vermelho);
+}
+
+.form-field-list .msg-erro {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 4px;
+    color: var(--vermelho);
+    font-size: 13px;
+}
+
+.btn-visualizar {
+    cursor: pointer;
+}
+
+#formFiltroDespesa .filter-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 24px 16px;
+}
+
+#formFiltroDespesa .filter-actions {
+    gap: 8px;
+}
+
+@media (max-width: 1100px) {
+    #formFiltroDespesa .filter-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    #formFiltroDespesa .filter-actions {
+        grid-column: 1 / -1;
+        justify-self: end;
+    }
+}
+
+@media (max-width: 600px) {
+    #formFiltroDespesa .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #formFiltroDespesa .filter-actions {
+        justify-self: stretch;
+    }
+}

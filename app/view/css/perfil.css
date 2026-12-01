@@ -1,0 +1,25 @@
+.status-view {
+    display: flex;
+    align-items: center;
+    height: 42px;
+}
+
+.status-view .status-ativo,
+.status-view .status-inativo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 0;
+    padding: 6px 16px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.status-view .status-ativo::before,
+.status-view .status-inativo::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}

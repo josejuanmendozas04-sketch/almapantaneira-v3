@@ -1,0 +1,75 @@
+<?php
+require_once __DIR__ . '/../controller/Doador.php';
+require_once __DIR__ . '/../controller/Endereco.php'; 
+
+header('Content-Type: application/json; charset=utf-8');
+
+function somenteNumeros($valor) {
+    return preg_replace('/\D/', '', $valor ?? '');
+}
+
+if ($_SERVER["REQUEST_METHOD"] === 'POST') {
+
+    $tipo = $_POST['tipo'] ?? '';
+    if (!in_array($tipo, ['Pessoa Física', 'Pessoa Jurídica'], true)) {
+        echo json_encode(['success' => false, 'message' => 'Tipo de doador inválido.']);
+        exit;
+    }
+
+    $telefone = somenteNumeros($_POST['telefone']);
+    if (strlen($telefone) < 10 || strlen($telefone) > 11) {
+        echo json_encode(['success' => false, 'message' => 'Telefone incompleto. Use DDD + número (10 ou 11 dígitos).']);
+        exit;
+    }
+
+    $cpf_cnpj = somenteNumeros($_POST['cpf_cnpj']);
+    $objDoador = new Doador();
+    if ($objDoador->documentoJaCadastrado($cpf_cnpj)) {
+        $nomeDoc = $tipo === 'Pessoa Jurídica' ? 'CNPJ' : 'CPF';
+        echo json_encode(['success' => false, 'message' => "Já existe um doador cadastrado com este {$nomeDoc}."]);
+        exit;
+    }
+
+    $endereco = new Endereco();
+    $endereco->cep         = somenteNumeros($_POST['cep']);
+    $endereco->logradouro  = $_POST['logradouro'] ?? '';
+    $endereco->numero      = $_POST['numero'] ?? '';
+    $endereco->complemento = $_POST['complemento'] ?? '';
+    $endereco->bairro      = $_POST['bairro'] ?? '';
+    $endereco->cidade      = $_POST['cidade'] ?? '';
+    $endereco->estado      = $_POST['estado'] ?? '';
+
+    $idEndereco = $endereco->cadastrar();
+
+    if (!$idEndereco) {
+        echo json_encode(['success' => false, 'message' => 'Erro ao cadastrar o endereço.']);
+        exit;
+    }
+
+    $objDoador->tipo          = $tipo;
+    $objDoador->cpf_cnpj      = $cpf_cnpj;
+    $objDoador->telefone      = $telefone;
+    $objDoador->email         = $_POST['email'] ?? '';
+    $objDoador->id_endereco   = $idEndereco;
+    
+    // Tratamento inteligente para a coluna 'nome'
+    if ($tipo === 'Pessoa Física') {
+        // Se for Pessoa Física, pega o campo 'nome' padrão
+        $objDoador->nome            = $_POST['nome'] ?? '';
+        $objDoador->razao_social    = null;
+        $objDoador->contato_empresa = null;
+    } else {
+        // Se for Pessoa Jurídica, pega o 'nome_fantasia' e joga na propriedade 'nome'
+        $objDoador->nome            = $_POST['nome_fantasia'] ?? '';
+        $objDoador->razao_social    = $_POST['razao_social'] ?? '';
+        $objDoador->contato_empresa = $_POST['contato_empresa'] ?? '';
+    }
+
+    $res = $objDoador->cadastrar();
+
+    echo json_encode([
+        'success' => (bool)$res,
+        'message' => $res ? 'Cadastrado com Sucesso!' : 'Não foi possível cadastrar o doador.'
+    ]);
+    exit;
+}

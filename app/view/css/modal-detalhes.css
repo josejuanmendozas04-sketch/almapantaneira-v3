@@ -1,0 +1,113 @@
+.detalhes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.detalhes .detalhe {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    padding: 10px 14px;
+    background: #f6f8f7;
+    border: 1px solid #e3e9e5;
+    border-radius: 10px;
+}
+
+.detalhes .detalhe.full {
+    grid-column: 1 / -1;
+}
+
+.detalhes .detalhe.oculto {
+    display: none;
+}
+
+.detalhes .detalhe > span {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--cinza-texto, #666);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.detalhes .detalhe strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--preto-padrao, #191919);
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.detalhes .detalhe.principal {
+    grid-column: 1 / -1;
+    padding: 14px 16px;
+    background: #ffffff;
+    border-left: 4px solid var(--verde-padrao, #1E8138);
+}
+
+.detalhes .principal-linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.detalhes .detalhe.principal strong {
+    font-size: 19px;
+}
+
+.detalhes .detalhe.destaque strong {
+    font-size: 17px;
+    color: var(--verde-padrao, #1E8138);
+}
+
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.badge-status.ativo {
+    color: #2f7d46;
+    background: #e7f6eb;
+}
+
+.badge-status.inativo {
+    color: #7d2f2f;
+    background: #f6e7e7;
+}
+
+.detalhes .lista-comprovantes {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.detalhes .lista-comprovantes a {
+    color: var(--verde-padrao, #1E8138);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .detalhes {
+        grid-template-columns: 1fr;
+    }
+}

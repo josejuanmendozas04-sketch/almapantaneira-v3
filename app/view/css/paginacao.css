@@ -1,0 +1,65 @@
+.paginacao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 16px;
+    border-top: 1px solid #e3e9e5;
+}
+
+.paginacao[hidden] {
+    display: none;
+}
+
+.paginacao-resumo {
+    font-size: 13px;
+    color: var(--cinza-texto, #666);
+}
+
+.paginacao-botoes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.paginacao-botoes button {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--preto-padrao, #191919);
+    background: #ffffff;
+    border: 1px solid #d5ddd8;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.paginacao-botoes button:hover:not(:disabled) {
+    border-color: var(--verde-padrao, #1E8138);
+    color: var(--verde-padrao, #1E8138);
+}
+
+.paginacao-botoes button.ativa {
+    color: #ffffff;
+    background: var(--verde-padrao, #1E8138);
+    border-color: var(--verde-padrao, #1E8138);
+}
+
+.paginacao-botoes button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.paginacao-reticencias {
+    padding: 0 4px;
+    color: var(--cinza-texto, #666);
+}
+
+@media (max-width: 600px) {
+    .paginacao {
+        justify-content: center;
+    }
+}

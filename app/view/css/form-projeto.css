@@ -1,0 +1,25 @@
+.label-with-button {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--verde-padrao);
+    color: #ffffff;
+    font-size: 11px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.btn-add:hover {
+    background-color: var(--verde-hover);
+}

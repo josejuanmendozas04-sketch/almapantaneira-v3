@@ -1,0 +1,24 @@
+#formFiltroFornecedor .filter-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 24px 16px;
+}
+
+#formFiltroFornecedor .filter-actions {
+    gap: 8px;
+}
+
+@media (max-width: 800px) {
+    #formFiltroFornecedor .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #formFiltroFornecedor .filter-actions {
+        justify-self: stretch;
+    }
+}
+
+.btn-visualizar {
+    cursor: pointer;
+}

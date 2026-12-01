@@ -1,0 +1,70 @@
+#formFiltroConciliacaoDespesa .filter-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 24px 16px;
+}
+
+#formFiltroConciliacaoDespesa .filter-actions {
+    gap: 8px;
+}
+
+.status-badge.vencida {
+    background: #fde2e1;
+    color: #b42318;
+}
+
+.status-badge.paga {
+    background: #c8f7c5;
+    color: #2e7d32;
+}
+
+.linha-vencida td:first-child {
+    color: #b42318;
+    font-weight: 600;
+}
+
+.despesa-nome {
+    display: block;
+    font-weight: 600;
+}
+
+.despesa-fornecedor {
+    display: block;
+    font-size: 12px;
+    color: var(--cinza-texto, #666);
+}
+
+.aviso-erro {
+    background-color: #fde2e1;
+    color: #b42318;
+}
+
+.pagamento-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+@media (max-width: 1100px) {
+    #formFiltroConciliacaoDespesa .filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #formFiltroConciliacaoDespesa .filter-actions {
+        grid-column: 1 / -1;
+        justify-self: end;
+    }
+}
+
+@media (max-width: 600px) {
+    #formFiltroConciliacaoDespesa .filter-grid,
+    .pagamento-campos {
+        grid-template-columns: 1fr;
+    }
+
+    #formFiltroConciliacaoDespesa .filter-actions {
+        justify-self: stretch;
+    }
+}

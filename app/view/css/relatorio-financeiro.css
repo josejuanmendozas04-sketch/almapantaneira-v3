@@ -1,0 +1,168 @@
+.content-header .acoes-cabecalho {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .content-header .acoes-cabecalho {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+}
+
+#formFiltroRelatorioFinanceiro .filter-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+#formFiltroRelatorioFinanceiro .form-field-list {
+    flex: 1 1 200px;
+}
+
+#formFiltroRelatorioFinanceiro .filtro-entidade {
+    flex: 2 1 260px;
+}
+
+#formFiltroRelatorioFinanceiro .filter-actions {
+    flex: 0 0 auto;
+}
+
+#formFiltroRelatorioFinanceiro .filtro-entidade[hidden] {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    #formFiltroRelatorioFinanceiro .filter-grid {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #formFiltroRelatorioFinanceiro .form-field-list,
+    #formFiltroRelatorioFinanceiro .filter-actions {
+        flex: 0 0 auto;
+    }
+}
+
+.titulo-impressao {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cinza-texto, #666);
+}
+
+.btn-visualizar {
+    cursor: pointer;
+}
+
+.valor-negativo,
+.data-table td.valor-negativo {
+    color: #c62828;
+}
+
+.linha-total td {
+    font-weight: 700;
+    background: #f6f8f7;
+}
+
+.linha-sem-vinculo td:first-child {
+    font-style: italic;
+}
+
+#modalLancamentos .modal-content {
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.periodo-modal {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--cinza-texto, #666);
+}
+
+.tabela-lancamentos {
+    margin-bottom: 20px;
+    border: 1px solid #e3e9e5;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+.tabela-lancamentos .data-table {
+    margin: 0;
+}
+
+#modalLancamentos .paginacao {
+    margin: -20px 0 20px;
+    padding: 12px 0 0;
+    border-top: none;
+}
+
+.badge-movimento {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-movimento.entrada {
+    color: #1E8138;
+    background: #effde9;
+}
+
+.badge-movimento.saida {
+    color: #c62828;
+    background: #fdecea;
+}
+
+@media print {
+    body {
+        background: #fff;
+    }
+
+    .sidebar,
+    .header,
+    .acoes-cabecalho,
+    .filter-card,
+    .paginacao,
+    .col-acoes,
+    footer,
+    .modal {
+        display: none !important;
+    }
+
+    .app-layout,
+    .app-main,
+    .main-content {
+        display: block;
+        margin: 0;
+        padding: 0;
+    }
+
+    .titulo-impressao {
+        font-size: 16px;
+        color: #000;
+    }
+
+    .card-item,
+    .table-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+
+    .grade-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .data-table tr {
+        break-inside: avoid;
+    }
+}

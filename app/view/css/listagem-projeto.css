@@ -1,0 +1,26 @@
+#formFiltroProjeto .filter-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 24px 16px;
+}
+
+@media (max-width: 1000px) {
+    #formFiltroProjeto .filter-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    #formFiltroProjeto .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #formFiltroProjeto .filter-actions {
+        justify-self: stretch;
+    }
+}
+
+.btn-visualizar {
+    cursor: pointer;
+}

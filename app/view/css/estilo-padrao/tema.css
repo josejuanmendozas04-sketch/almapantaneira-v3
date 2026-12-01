@@ -1,0 +1,1151 @@
+/* ==========================================================================
+   TEMA ALMA PANTANEIRA
+   Identidade visual do sistema. Só muda aparência, nenhuma funcionalidade.
+   Cores tiradas da logo: verde esmeralda e azul profundo.
+   Para voltar ao visual anterior, basta remover a linha deste arquivo
+   no loadHeader.php.
+   ========================================================================== */
+
+:root {
+    --verde-padrao: #1f7a3f;
+    --verde-hover: #176331;
+    --verde-claro: #e9f7ee;
+    --verde-escuro: #155c2f;
+    --azul-tabela: #357f93;
+    --gradiente-marca: linear-gradient(135deg, #1f7a3f 0%, #155c2f 100%);
+    --background-padrao: #f2f4f3;
+    --branco-padrao: #ffffff;
+    --preto-padrao: #191919;
+    --cinza-texto: #666666;
+    --cinza-borda: #e2e6e4;
+    --cinza-claro: #f3f4f6;
+    --vermelho: #c0392b;
+    --azul: #2563eb;
+    --radius-padrao: 14px;
+    --sombra-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 6px 18px rgba(0, 0, 0, 0.06);
+    --fonte-marca: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+}
+
+html body,
+html body button,
+html body input,
+html body select,
+html body textarea {
+    font-family: var(--fonte-marca);
+}
+
+html body {
+    background-color: var(--background-padrao);
+    color: var(--preto-padrao);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------------- SIDEBAR ---------------- */
+html body .sidebar {
+    background: #ffffff;
+    border-right: 1px solid var(--cinza-borda);
+    padding: 24px 0 20px;
+}
+
+html body .borderButtons {
+    padding: 11px 18px;
+    border-radius: 12px;
+    color: #3d4a45;
+    font-weight: 600;
+    transition: background-color .2s ease, color .2s ease;
+}
+
+html body .borderButtons i {
+    color: #7a8a84;
+    transition: color .2s ease;
+}
+
+html body .borderButtons:hover {
+    background-color: var(--verde-claro);
+    color: var(--verde-padrao);
+    transform: none;
+    font-weight: 600;
+}
+
+html body .borderButtons:hover i {
+    color: var(--verde-padrao);
+}
+
+html body .borderButtons.active,
+html body .menu-item.active > .borderButtons,
+html body .sidebar.recolhida .menu-item.active .borderButtons {
+    background: var(--gradiente-marca);
+    color: #ffffff;
+    transform: none;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(31, 122, 63, 0.28);
+}
+
+html body .borderButtons.active i,
+html body .menu-item.active > .borderButtons i {
+    color: #ffffff;
+}
+
+html body .flyout-menu {
+    border: 1px solid var(--cinza-borda);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(22, 33, 29, 0.12);
+    padding: 8px;
+}
+
+html body .flyout-menu a {
+    border-radius: 10px;
+    color: #3d4a45;
+    font-weight: 500;
+}
+
+html body .flyout-menu a:hover {
+    background-color: var(--verde-claro);
+    color: var(--verde-padrao);
+    font-weight: 600;
+}
+
+/* Botão de recolher o menu: uma aba redonda presa na borda do menu,
+   na altura do topo verde. Gira ao recolher. */
+html body .sidebar {
+    z-index: 20;
+}
+
+html body .sidebar-toggle,
+html body .sidebar.recolhida .sidebar-toggle {
+    position: absolute;
+    top: 15px;
+    right: -18px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--verde-padrao);
+    border-radius: 50%;
+    background: #ffffff;
+    color: var(--verde-padrao);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18), 0 0 0 4px rgba(255, 255, 255, 0.55);
+    transition: transform .25s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+/* A seta é desenhada pelo CSS: aparece mesmo se os ícones não carregarem */
+html body .sidebar-toggle i {
+    display: none;
+}
+
+html body .sidebar-toggle::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    margin-left: 4px;
+    border-left: 3px solid currentColor;
+    border-bottom: 3px solid currentColor;
+    border-radius: 1px;
+    transform: rotate(45deg);
+    transition: transform .3s ease, margin .3s ease;
+}
+
+html body .sidebar.recolhida .sidebar-toggle::before {
+    margin-left: -4px;
+    transform: rotate(-135deg);
+}
+
+html body .sidebar-toggle:hover {
+    transform: scale(1.1);
+    background: var(--gradiente-marca);
+    color: #ffffff;
+    border-color: #ffffff;
+    box-shadow: 0 6px 18px rgba(21, 92, 47, 0.45), 0 0 0 5px rgba(31, 122, 63, 0.18);
+}
+
+html body .sidebar-toggle:focus-visible {
+    outline: 3px solid #f2c14e;
+    outline-offset: 2px;
+}
+
+/* Recolhida: o botão continua na borda e os ícones ficam no meio da tela */
+html body .sidebar.recolhida {
+    justify-content: center;
+    padding: 64px 0;
+}
+
+html[data-tema="escuro"] body .sidebar-toggle {
+    background: var(--escuro-superficie, #18211c);
+    border-color: var(--escuro-verde, #6fcf8e);
+    color: var(--escuro-verde, #6fcf8e);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------------- TOPO ---------------- */
+html body .header {
+    min-height: 64px;
+    gap: 10px;
+    background: var(--gradiente-marca);
+    padding: 0 32px;
+    box-shadow: 0 2px 10px rgba(21, 92, 47, 0.25);
+}
+
+html body .header-right {
+    gap: 6px;
+}
+
+html body .header-right > a,
+html body .dropbtn {
+    padding: 9px 14px;
+    border-radius: 10px;
+    color: #ffffff;
+    font-weight: 600;
+    transition: background-color .2s ease;
+}
+
+html body .header-right i {
+    color: #ffffff;
+}
+
+html body .header-right > a:hover,
+html body .dropbtn:hover,
+html body .header-right > a.active {
+    transform: none;
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+/* ---------------- CONTEÚDO ---------------- */
+html body .main-content {
+    padding: 28px 32px;
+}
+
+html body .content-header h1 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--preto-padrao);
+}
+
+html body .content-header h1::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin-top: 8px;
+    border-radius: 4px;
+    background: var(--gradiente-marca);
+}
+
+html body .content-header p {
+    margin-top: 8px;
+    color: var(--cinza-texto);
+}
+
+html body footer small {
+    color: #5f6b66;
+}
+
+/* Reserva a linha do título do relatório para a tela não pular ao carregar */
+html body .titulo-impressao {
+    min-height: 1.5em;
+}
+
+/* ---------------- CARTÕES ---------------- */
+html body .card,
+html body .card-header,
+html body .filter-card,
+html body .table-card,
+html body .painel-grafico,
+html body .card-item {
+    background-color: #ffffff;
+    border: 1px solid var(--cinza-borda);
+    border-radius: var(--radius-padrao);
+    box-shadow: var(--sombra-card);
+}
+
+html body .card-item {
+    padding: 18px 20px;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+html body .card-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 1px 2px rgba(22, 33, 29, 0.04), 0 14px 30px rgba(22, 33, 29, 0.08);
+}
+
+html body .card-recebido { box-shadow: inset 4px 0 0 #278300, var(--sombra-card); }
+html body .card-despesas { box-shadow: inset 4px 0 0 #e0533d, var(--sombra-card); }
+html body .card-doacoes  { box-shadow: inset 4px 0 0 #6c9bff, var(--sombra-card); }
+html body .card-saldo    { box-shadow: inset 4px 0 0 #8fd14f, var(--sombra-card); }
+html body .card-pendente { box-shadow: inset 4px 0 0 #f0ad00, var(--sombra-card); }
+
+html body .card-dados p {
+    margin-bottom: 6px;
+    color: var(--cinza-texto);
+    font-weight: 600;
+}
+
+html body .card-dados span {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+html body .card-icone {
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border-radius: 14px;
+    font-size: 20px;
+}
+
+html body .icone-verde    { color: #1f7a3f; background-color: #e3f6e6; }
+html body .icone-vermelho { color: #d6311c; background-color: #fde4df; }
+html body .icone-azul     { color: #2b5bd7; background-color: #e2eaff; }
+html body .icone-amarelo  { color: #b07d00; background-color: #fff3d1; }
+html body .icone-cinza    { color: #5d8f1f; background-color: #ecf8db; }
+
+html body .painel-grafico-header h2,
+html body .table-card-header h2,
+html body .form-section h2,
+html body .form-title h2 {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+/* ---------------- TABELAS ---------------- */
+html body .data-table thead,
+html body thead {
+    background-color: var(--azul-tabela);
+    color: #ffffff;
+}
+
+html body .data-table th {
+    padding: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    border-bottom: none;
+}
+
+html body .data-table td {
+    color: #26332e;
+    border-bottom: 1px solid #edf1ef;
+}
+
+html body .data-table tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+html body .data-table tbody tr:nth-child(even) {
+    background-color: #f7f9f8;
+}
+
+html body .data-table tbody tr:hover {
+    background-color: #eef8ee;
+}
+
+html body .data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+html body .table-actions-cell i {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    color: var(--verde-padrao);
+    font-size: 18px;
+    transition: background-color .2s ease, transform .2s ease;
+}
+
+html body .table-actions-cell i:hover {
+    background-color: var(--verde-claro);
+    transform: none;
+}
+
+html body .switch-component input:checked + .switch-slider {
+    background-color: var(--verde-padrao);
+}
+
+html body .status-badge,
+html body .badge-status,
+html body .badge-movimento {
+    border-radius: 999px;
+}
+
+/* ---------------- BOTÕES ---------------- */
+html body .btn,
+html body .btn-primary,
+html body .btn-secondary,
+html body .btn-outline,
+html body .btn-danger,
+html body .btn-new button {
+    border-radius: 11px;
+    font-weight: 700;
+    letter-spacing: .01em;
+    transition: background-color .2s ease, box-shadow .2s ease, transform .15s ease, color .2s ease;
+}
+
+html body .btn-primary,
+html body .btn-new button {
+    background-color: var(--verde-padrao);
+    box-shadow: 0 4px 12px rgba(31, 122, 63, 0.22);
+}
+
+html body .btn-primary:hover,
+html body .btn-new button:hover {
+    background-color: var(--verde-hover);
+    box-shadow: 0 6px 16px rgba(31, 122, 63, 0.30);
+    transform: translateY(-1px);
+}
+
+html body .btn-secondary {
+    background-color: #eef2f0;
+    color: #2c3a35;
+}
+
+html body .btn-secondary:hover {
+    background-color: #e2e9e6;
+}
+
+html body .btn-outline {
+    border: 1.5px solid var(--verde-padrao);
+    color: var(--verde-padrao);
+    background-color: #ffffff;
+}
+
+html body .btn-outline:hover {
+    background-color: var(--verde-claro);
+}
+
+html body .btn-danger:hover {
+    background-color: #a93226;
+}
+
+html body button:focus-visible,
+html body a:focus-visible {
+    outline: 3px solid rgba(31, 122, 63, 0.35);
+    outline-offset: 2px;
+}
+
+/* ---------------- CAMPOS ---------------- */
+html body .form-field-list label,
+html body .form-field label,
+html body .field label {
+    font-weight: 700;
+    color: #2c3a35;
+}
+
+html body .form-field-list input,
+html body .form-field-list select,
+html body .form-field-list textarea,
+html body .form-field input,
+html body .form-field select,
+html body .form-field textarea,
+html body .field input,
+html body .field select,
+html body .field textarea {
+    border: 1px solid #d6dfdb;
+    border-radius: 11px;
+    background-color: #ffffff;
+    color: var(--preto-padrao);
+}
+
+html body .form-field-list input:hover,
+html body .form-field-list select:hover,
+html body .form-field input:hover,
+html body .form-field select:hover,
+html body .field input:hover,
+html body .field select:hover {
+    border-color: #b9c8c2;
+}
+
+html body .form-field-list input:focus,
+html body .form-field-list select:focus,
+html body .form-field-list textarea:focus,
+html body .form-field input:focus,
+html body .form-field select:focus,
+html body .form-field textarea:focus,
+html body .field input:focus,
+html body .field select:focus,
+html body .field textarea:focus {
+    border-color: var(--verde-padrao);
+    box-shadow: 0 0 0 4px rgba(31, 122, 63, 0.12);
+}
+
+html body input::placeholder,
+html body textarea::placeholder {
+    color: #9aa7a2;
+}
+
+html body .upload-box {
+    border-radius: 14px;
+    border-color: #cfdad5;
+    background: #f7faf9;
+}
+
+/* ---------------- MODAIS ---------------- */
+html body .modal {
+    background-color: rgba(14, 30, 25, 0.45);
+    backdrop-filter: blur(3px);
+}
+
+html body .modal-content {
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(14, 30, 25, 0.25);
+    border: 1px solid var(--cinza-borda);
+}
+
+html body .modal-header h2 {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+html body .modal-close {
+    border-radius: 10px;
+    color: #64706b;
+}
+
+html body .modal-close:hover {
+    background-color: #eef2f0;
+    color: var(--preto-padrao);
+}
+
+html body .detalhes .detalhe {
+    background: #f6f9f8;
+    border-color: #e3eae7;
+    border-radius: 12px;
+}
+
+/* ---------------- PAGINAÇÃO ---------------- */
+html body .paginacao button {
+    border-radius: 10px;
+}
+
+html body .paginacao button.ativa {
+    background-color: var(--verde-padrao);
+    border-color: var(--verde-padrao);
+    color: #ffffff;
+}
+
+/* ---------------- IMPRESSÃO ---------------- */
+@media print {
+    html body .content-header h1::after {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   TAMANHO DA LETRA (botões A- e A+ no topo)
+   ========================================================================== */
+html[data-fonte="1"] body {
+    zoom: 1.1;
+}
+
+html[data-fonte="2"] body {
+    zoom: 1.2;
+}
+
+html[data-fonte="3"] body {
+    zoom: 1.3;
+}
+
+/* A barra lateral ocupa a altura da tela mesmo com a letra aumentada */
+html[data-fonte="1"] body .sidebar { height: calc(100vh / 1.1); }
+html[data-fonte="2"] body .sidebar { height: calc(100vh / 1.2); }
+html[data-fonte="3"] body .sidebar { height: calc(100vh / 1.3); }
+
+/* Botões de acessibilidade no topo */
+html body .acessibilidade {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-right: 10px;
+    padding-right: 14px;
+    border-right: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+html body .acessibilidade button {
+    min-width: 38px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 10px;
+    background: transparent;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color .2s ease;
+}
+
+html body .acessibilidade button:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+html body .acessibilidade button:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+html body .acessibilidade button:disabled:hover {
+    background: transparent;
+}
+
+html body .acessibilidade .tamanho-atual {
+    min-width: 46px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    html body .header-right {
+        flex-wrap: wrap;
+    }
+
+    html body .acessibilidade {
+        width: 100%;
+        justify-content: center;
+        margin: 0 0 6px;
+        padding: 0 0 8px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    }
+}
+
+@media print {
+    html body .acessibilidade {
+        display: none;
+    }
+}
+
+/* ==========================================================================
+   MODO NOTURNO (botão da lua no topo)
+   ========================================================================== */
+html[data-tema="escuro"] {
+    color-scheme: dark;
+    --escuro-fundo: #0f1512;
+    --escuro-superficie: #18211c;
+    --escuro-superficie-2: #202b25;
+    --escuro-borda: #2d3a33;
+    --escuro-texto: #e7ede9;
+    --escuro-texto-2: #a9b6b0;
+    --escuro-verde: #6fcf8e;
+    --verde-claro: #1d3326;
+    --cinza-borda: #2d3a33;
+    --cinza-texto: #a9b6b0;
+    --preto-padrao: #e7ede9;
+    --branco-padrao: #18211c;
+    --background-padrao: #0f1512;
+    --cinza-claro: #202b25;
+}
+
+html[data-tema="escuro"] body {
+    background-color: var(--escuro-fundo);
+    color: var(--escuro-texto);
+}
+
+/* Superfícies */
+html[data-tema="escuro"] body .sidebar,
+html[data-tema="escuro"] body .card,
+html[data-tema="escuro"] body .card-header,
+html[data-tema="escuro"] body .filter-card,
+html[data-tema="escuro"] body .table-card,
+html[data-tema="escuro"] body .painel-grafico,
+html[data-tema="escuro"] body .card-item,
+html[data-tema="escuro"] body .modal-content,
+html[data-tema="escuro"] body .flyout-menu,
+html[data-tema="escuro"] body .dropdown-content,
+html[data-tema="escuro"] body .periodo-exibido,
+html[data-tema="escuro"] body .card-tipo-doador,
+html[data-tema="escuro"] body .card-doador,
+html[data-tema="escuro"] body .card1,
+html[data-tema="escuro"] body .box,
+html[data-tema="escuro"] body .edit-doacao-card,
+html[data-tema="escuro"] body .info-sistema-card,
+html[data-tema="escuro"] body .calendario {
+    background: var(--escuro-superficie);
+    border-color: var(--escuro-borda);
+    color: var(--escuro-texto);
+}
+
+html[data-tema="escuro"] body .sidebar {
+    border-right: 1px solid var(--escuro-borda);
+}
+
+html[data-tema="escuro"] body .header {
+    background: linear-gradient(135deg, #17592e 0%, #0f3f20 100%);
+}
+
+html[data-tema="escuro"] body .detalhes .detalhe,
+html[data-tema="escuro"] body .upload-box,
+html[data-tema="escuro"] body .upload-icon,
+html[data-tema="escuro"] body .perfil-nota {
+    background: var(--escuro-superficie-2);
+    border-color: var(--escuro-borda);
+    color: var(--escuro-texto);
+}
+
+/* Textos */
+html[data-tema="escuro"] body h1,
+html[data-tema="escuro"] body h2,
+html[data-tema="escuro"] body h3,
+html[data-tema="escuro"] body h4,
+html[data-tema="escuro"] body label,
+html[data-tema="escuro"] body strong,
+html[data-tema="escuro"] body .card-dados span,
+html[data-tema="escuro"] body .calendario-titulo,
+html[data-tema="escuro"] body .upload-box p {
+    color: var(--escuro-texto);
+}
+
+html[data-tema="escuro"] body p,
+html[data-tema="escuro"] body small,
+html[data-tema="escuro"] body .card-dados p,
+html[data-tema="escuro"] body .content-header p,
+html[data-tema="escuro"] body .detalhes .detalhe > span,
+html[data-tema="escuro"] body .upload-box span,
+html[data-tema="escuro"] body .painel-total,
+html[data-tema="escuro"] body .titulo-impressao,
+html[data-tema="escuro"] body .periodo-modal,
+html[data-tema="escuro"] body .calendario-semana span {
+    color: var(--escuro-texto-2);
+}
+
+/* Menu lateral */
+html[data-tema="escuro"] body .borderButtons,
+html[data-tema="escuro"] body .flyout-menu a,
+html[data-tema="escuro"] body .flyout-titulo {
+    color: var(--escuro-texto);
+}
+
+html[data-tema="escuro"] body .borderButtons i {
+    color: var(--escuro-texto-2);
+}
+
+html[data-tema="escuro"] body .borderButtons:hover,
+html[data-tema="escuro"] body .flyout-menu a:hover {
+    background-color: var(--verde-claro);
+    color: var(--escuro-verde);
+}
+
+html[data-tema="escuro"] body .borderButtons:hover i {
+    color: var(--escuro-verde);
+}
+
+html[data-tema="escuro"] body .borderButtons.active,
+html[data-tema="escuro"] body .menu-item.active > .borderButtons,
+html[data-tema="escuro"] body .borderButtons.active i,
+html[data-tema="escuro"] body .menu-item.active > .borderButtons i {
+    color: #ffffff;
+}
+
+/* Campos */
+html[data-tema="escuro"] body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+html[data-tema="escuro"] body select,
+html[data-tema="escuro"] body textarea {
+    background-color: var(--escuro-superficie-2);
+    border-color: var(--escuro-borda);
+    color: var(--escuro-texto);
+}
+
+html[data-tema="escuro"] body input::placeholder,
+html[data-tema="escuro"] body textarea::placeholder {
+    color: #7d8b85;
+}
+
+html[data-tema="escuro"] body input:disabled,
+html[data-tema="escuro"] body select:disabled,
+html[data-tema="escuro"] body textarea:disabled,
+html[data-tema="escuro"] body input[readonly] {
+    background-color: #151c18;
+    color: var(--escuro-texto-2);
+}
+
+/* Tabelas */
+html[data-tema="escuro"] body .data-table thead,
+html[data-tema="escuro"] body thead {
+    background-color: #2f6f82;
+}
+
+html[data-tema="escuro"] body .data-table td,
+html[data-tema="escuro"] body td {
+    color: var(--escuro-texto);
+    border-bottom-color: var(--escuro-borda);
+}
+
+html[data-tema="escuro"] body .data-table tbody tr:nth-child(odd),
+html[data-tema="escuro"] body tbody tr:nth-child(odd) {
+    background-color: var(--escuro-superficie);
+}
+
+html[data-tema="escuro"] body .data-table tbody tr:nth-child(even),
+html[data-tema="escuro"] body tbody tr:nth-child(even) {
+    background-color: var(--escuro-superficie-2);
+}
+
+html[data-tema="escuro"] body .data-table tbody tr:hover {
+    background-color: #24362b;
+}
+
+html[data-tema="escuro"] body .linha-total td {
+    background: #22302a;
+}
+
+html[data-tema="escuro"] body tr.linha-inativa {
+    background-color: #141a17;
+}
+
+html[data-tema="escuro"] body .valor-negativo,
+html[data-tema="escuro"] body .data-table td.valor-negativo {
+    color: #ff8a80;
+}
+
+html[data-tema="escuro"] body .table-actions-cell i,
+html[data-tema="escuro"] body .card-link,
+html[data-tema="escuro"] body .detalhes .lista-comprovantes a,
+html[data-tema="escuro"] body .detalhes .detalhe.destaque strong {
+    color: var(--escuro-verde);
+}
+
+/* Botões */
+html[data-tema="escuro"] body .btn-secondary {
+    background-color: #26332d;
+    color: var(--escuro-texto);
+}
+
+html[data-tema="escuro"] body .btn-secondary:hover {
+    background-color: #2e3d36;
+}
+
+html[data-tema="escuro"] body .btn-outline,
+html[data-tema="escuro"] body .btn-voltar {
+    background-color: transparent;
+    border-color: var(--escuro-verde);
+    color: var(--escuro-verde);
+}
+
+html[data-tema="escuro"] body .btn-outline:hover {
+    background-color: var(--verde-claro);
+}
+
+html[data-tema="escuro"] body .modal-close {
+    color: var(--escuro-texto-2);
+}
+
+html[data-tema="escuro"] body .modal-close:hover {
+    background-color: var(--escuro-superficie-2);
+    color: var(--escuro-texto);
+}
+
+html[data-tema="escuro"] body .paginacao-botoes button {
+    background-color: var(--escuro-superficie-2);
+    border-color: var(--escuro-borda);
+    color: var(--escuro-texto);
+}
+
+html[data-tema="escuro"] body .paginacao button.ativa {
+    background-color: var(--verde-padrao);
+    color: #ffffff;
+}
+
+/* Calendário */
+html[data-tema="escuro"] body .calendario-dia {
+    color: var(--escuro-texto);
+}
+
+html[data-tema="escuro"] body .calendario-dia.fora-do-mes,
+html[data-tema="escuro"] body .calendario-dia:disabled {
+    color: #56645d;
+}
+
+html[data-tema="escuro"] body .calendario-dia.selecionado {
+    color: #ffffff;
+}
+
+html[data-tema="escuro"] body .calendario-rodape {
+    border-top-color: var(--escuro-borda);
+}
+
+html[data-tema="escuro"] body .calendario-nav,
+html[data-tema="escuro"] body .calendario-acao {
+    color: var(--escuro-verde);
+}
+
+/* Cartões de resumo */
+html[data-tema="escuro"] body .card-dados span.valor-negativo,
+html[data-tema="escuro"] body .card-dados span .valor-negativo {
+    color: #ff8a80;
+}
+
+html[data-tema="escuro"] body .icone-verde    { color: #7fdc97; background-color: rgba(70, 190, 100, 0.16); }
+html[data-tema="escuro"] body .icone-vermelho { color: #ff8a7a; background-color: rgba(230, 80, 60, 0.16); }
+html[data-tema="escuro"] body .icone-azul     { color: #8fb0ff; background-color: rgba(80, 120, 255, 0.16); }
+html[data-tema="escuro"] body .icone-amarelo  { color: #f2c14e; background-color: rgba(240, 180, 30, 0.16); }
+html[data-tema="escuro"] body .icone-cinza    { color: #b5e07a; background-color: rgba(150, 210, 80, 0.14); }
+
+/* Impressão sempre clara */
+@media print {
+    html[data-tema="escuro"] body,
+    html[data-tema="escuro"] body * {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+}
+
+/* ==========================================================================
+   CELULAR E TABLET (até 900px)
+   O menu lateral vira uma gaveta que abre pelo botão "Menu" no topo.
+   ========================================================================== */
+html body .botao-menu,
+html body .sombra-menu {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    html body .app-layout {
+        display: block;
+    }
+
+    /* Topo: botão Menu à esquerda, demais opções quebram em linhas */
+    html body .header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 10px 14px;
+        position: sticky;
+        top: 0;
+        z-index: 1500;
+    }
+
+    html body .botao-menu {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        justify-content: center;
+        width: 46px;
+        min-height: 46px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    html body .botao-menu i {
+        font-size: 26px;
+        line-height: 1;
+    }
+
+    html body .header-right {
+        flex: 1 1 auto;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 4px;
+    }
+
+    html body .header-right > a {
+        min-height: 44px;
+        padding: 8px 10px;
+    }
+
+    html body .acessibilidade {
+        width: auto;
+        margin: 0;
+        padding: 0;
+        border: none;
+    }
+
+    html body .acessibilidade button {
+        min-width: 44px;
+        height: 44px;
+    }
+
+    /* Gaveta do menu */
+    html body .sidebar,
+    html body .sidebar.recolhida {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 2000;
+        width: 290px;
+        min-width: 0;
+        max-width: 86vw;
+        height: 100vh;
+        height: 100dvh;
+        padding: 20px 0;
+        gap: 16px;
+        justify-content: flex-start;
+        overflow-y: auto;
+        border-right: 1px solid var(--cinza-borda);
+        box-shadow: 0 0 40px rgba(0, 0, 0, 0.25);
+        transform: translateX(-105%);
+        transition: transform .25s ease;
+        visibility: hidden;
+    }
+
+    html body .sidebar.aberta {
+        transform: translateX(0);
+        visibility: visible;
+        /* fica acima do topo e da sombra, mesmo com um submenu aberto */
+        z-index: 2000 !important;
+    }
+
+    html body .sombra-menu {
+        position: fixed;
+        inset: 0;
+        z-index: 1900;
+        background: rgba(10, 20, 15, 0.5);
+    }
+
+    html body .sombra-menu.visivel {
+        display: block;
+    }
+
+    html body .sidebar .logo,
+    html body .sidebar .logo-bottom,
+    html body .sidebar.recolhida .logo,
+    html body .sidebar.recolhida .logo-bottom {
+        display: flex;
+    }
+
+    html body .sidebar .menu-texto,
+    html body .sidebar.recolhida .menu-texto {
+        display: inline;
+    }
+
+    html body .sidebar .divnav,
+    html body .sidebar.recolhida .divnav {
+        width: 100%;
+        padding: 0 14px;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        gap: 4px;
+    }
+
+    html body .sidebar .menu-item {
+        width: 100%;
+    }
+
+    html body .sidebar .borderButtons,
+    html body .sidebar.recolhida .borderButtons {
+        justify-content: flex-start;
+        margin: 0;
+        min-height: 48px;
+        padding: 12px 16px;
+        font-size: 16px;
+    }
+
+    /* Submenus aparecem abertos dentro da gaveta, um embaixo do outro */
+    html body .sidebar .flyout-menu {
+        display: none;
+        position: static;
+        width: auto;
+        margin: 4px 0 6px 18px;
+        padding: 4px 0 4px 12px;
+        border: none;
+        border-left: 2px solid var(--cinza-borda);
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    html body .sidebar .menu-item.active .flyout-menu {
+        display: flex;
+        transform: none;
+    }
+
+    html body .sidebar .flyout-titulo {
+        display: none;
+    }
+
+    html body .sidebar .flyout-menu a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        font-size: 15px;
+    }
+
+    html body .sidebar-toggle {
+        display: none;
+    }
+
+    /* Conteúdo */
+    html body .main-content {
+        padding: 18px 14px;
+        gap: 18px;
+    }
+
+    html body .content-header h1 {
+        font-size: 1.45rem;
+    }
+
+    html body .modal-content {
+        width: calc(100% - 24px);
+        max-height: 90vh;
+        max-height: 90dvh;
+        overflow-y: auto;
+        padding: 20px 16px;
+    }
+
+    html body .form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    html body .form-actions > * {
+        width: 100%;
+        justify-content: center;
+    }
+
+    html body .card,
+    html body .card-header {
+        padding: 1.25rem;
+    }
+
+    html body .data-table th,
+    html body .data-table td {
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 480px) {
+    html body .header-right > a span {
+        font-size: 14px;
+    }
+
+    html body .acessibilidade .tamanho-atual {
+        min-width: 40px;
+    }
+}
+
+html body .sem-rolagem {
+    overflow: hidden;
+}
+
+@media print {
+    html body .botao-menu,
+    html body .sombra-menu {
+        display: none !important;
+    }
+}
+
+/* Mensagens em vermelho escritas direto no HTML: vermelho com contraste suficiente */
+html body [style*="color: red"],
+html body [style*="color:red"] {
+    color: #c0392b !important;
+}
+
+html[data-tema="escuro"] body [style*="color: red"],
+html[data-tema="escuro"] body [style*="color:red"] {
+    color: #ff8a80 !important;
+}

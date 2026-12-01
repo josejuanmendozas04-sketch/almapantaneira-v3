@@ -1,0 +1,111 @@
+.camera-icon {
+    border: none;
+}
+
+.perfil-senha {
+    margin-top: 8px;
+}
+
+.perfil-senha .btn-outline {
+    margin-bottom: 16px;
+}
+
+.perfil-senha .edit-form-grid[hidden] {
+    display: none;
+}
+
+.btn-remover-foto {
+    position: absolute;
+    left: 0;
+    bottom: 10px;
+    width: 42px;
+    height: 42px;
+    background: #b02a37;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    padding: 0;
+    z-index: 999;
+    transform: none;
+}
+
+.btn-remover-foto[hidden] {
+    display: none;
+}
+
+.btn-remover-foto i {
+    color: #fff;
+    font-size: 16px;
+}
+
+.btn-remover-foto:hover {
+    background: #8c1f2a;
+}
+
+.recorte-conteudo {
+    max-width: 360px;
+}
+
+.recorte-conteudo p {
+    margin: 0 0 16px;
+    color: #555;
+    font-size: 14px;
+}
+
+.recorte-area {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    margin: 0 auto;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #e6f4ec;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.recorte-area.arrastando {
+    cursor: grabbing;
+}
+
+.recorte-area img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: none;
+    transform-origin: 0 0;
+    pointer-events: none;
+}
+
+.recorte-zoom {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.recorte-zoom input {
+    flex: 1;
+    accent-color: #1E8138;
+}
+
+.perfil-senha .input-senha {
+    display: grid;
+}
+
+.perfil-senha .input-senha input,
+.perfil-senha .input-senha .toggle-senha {
+    grid-area: 1 / 1;
+}
+
+.perfil-senha .input-senha .toggle-senha {
+    position: static;
+    transform: none;
+    justify-self: end;
+    align-self: center;
+    margin-right: 12px;
+}
