@@ -2,6 +2,8 @@
 
 require '../controller/Doacao.php';
 require '../controller/TipoDoacao.php';
+require_once __DIR__ . '/../controller/Doador.php';
+require_once __DIR__ . '/../controller/Endereco.php';
 
 header('Content-Type: application/json');
 
@@ -33,6 +35,45 @@ if ($_SERVER["REQUEST_METHOD"] === 'POST') {
             'message' => 'O valor da doação precisa ser maior que zero.'
         ]);
         exit;
+    }
+
+    $objDoador = new Doador();
+    $dadosDoador = $objDoador->buscar_doador_com_endereco((int) $idDoador);
+    if (!$dadosDoador) {
+        echo json_encode(['success' => false, 'message' => 'O doador selecionado não foi encontrado.']);
+        exit;
+    }
+
+    $enderecoExistenteCompleto = strlen(preg_replace('/\D/', '', $dadosDoador['cep'] ?? '')) === 8
+        && trim($dadosDoador['logradouro'] ?? '') !== ''
+        && trim((string) ($dadosDoador['numero'] ?? '')) !== ''
+        && trim($dadosDoador['bairro'] ?? '') !== ''
+        && trim($dadosDoador['cidade'] ?? '') !== ''
+        && trim($dadosDoador['estado'] ?? '') !== '';
+    $enderecoParaSalvar = null;
+
+    if ((float) $valor >= 1000 && !$enderecoExistenteCompleto) {
+        $enderecoParaSalvar = [
+            'cep' => preg_replace('/\D/', '', $_POST['endereco_cep'] ?? ''),
+            'logradouro' => trim($_POST['endereco_logradouro'] ?? ''),
+            'numero' => trim($_POST['endereco_numero'] ?? ''),
+            'complemento' => trim($_POST['endereco_complemento'] ?? ''),
+            'bairro' => trim($_POST['endereco_bairro'] ?? ''),
+            'cidade' => trim($_POST['endereco_cidade'] ?? ''),
+            'estado' => trim($_POST['endereco_estado'] ?? '')
+        ];
+
+        if (strlen($enderecoParaSalvar['cep']) !== 8) {
+            echo json_encode(['success' => false, 'message' => 'Informe um CEP válido para doações a partir de R$ 1.000,00.']);
+            exit;
+        }
+
+        foreach (['logradouro', 'numero', 'bairro', 'cidade', 'estado'] as $campo) {
+            if ($enderecoParaSalvar[$campo] === '') {
+                echo json_encode(['success' => false, 'message' => 'Informe o endereço completo do doador para esta doação.']);
+                exit;
+            }
+        }
     }
 
     // 2. Validação de segurança dos campos obrigatórios
@@ -149,6 +190,26 @@ if ($_SERVER["REQUEST_METHOD"] === 'POST') {
         }
 
         $comprovantes[] = 'uploads/comprovantes/' . $nomeArquivoFinal;
+    }
+
+    if ($enderecoParaSalvar !== null) {
+        $endereco = new Endereco();
+        $endereco->cep = $enderecoParaSalvar['cep'];
+        $endereco->logradouro = $enderecoParaSalvar['logradouro'];
+        $endereco->numero = $enderecoParaSalvar['numero'];
+        $endereco->complemento = $enderecoParaSalvar['complemento'];
+        $endereco->bairro = $enderecoParaSalvar['bairro'];
+        $endereco->cidade = $enderecoParaSalvar['cidade'];
+        $endereco->estado = $enderecoParaSalvar['estado'];
+        $idEndereco = $endereco->cadastrar();
+
+        if (!$idEndereco || !$objDoador->atualizarEndereco((int) $idDoador, (int) $idEndereco)) {
+            foreach ($comprovantes as $salvo) {
+                unlink(__DIR__ . '/../' . $salvo);
+            }
+            echo json_encode(['success' => false, 'message' => 'Não foi possível salvar o endereço do doador.']);
+            exit;
+        }
     }
 
     // 4. Instancia e cadastra a Doação
