@@ -12,7 +12,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 
     echo json_encode([
         'success'      => true,
-        'doadores' => $objDoador->listarTodos()
+        'doadores' => $objDoador->listarTodosComEndereco()
     ]);
     exit;
 }

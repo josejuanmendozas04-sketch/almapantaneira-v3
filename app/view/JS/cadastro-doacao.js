@@ -73,6 +73,69 @@ document.getElementById('valor').addEventListener('blur', function() {
 });
 
 let listaDoadores = [];
+let doadorSelecionado = null;
+
+const camposEnderecoDoacao = {
+    doacao_cep: 'cep',
+    doacao_logradouro: 'logradouro',
+    doacao_numero: 'numero',
+    doacao_complemento: 'complemento',
+    doacao_bairro: 'bairro',
+    doacao_cidade: 'cidade',
+    doacao_estado: 'estado'
+};
+
+function enderecoDoadorCompleto(doador) {
+    return !!doador
+        && String(doador.cep || '').replace(/\D/g, '').length === 8
+        && ['logradouro', 'numero', 'bairro', 'cidade', 'estado'].every(function(campo) {
+            return String(doador[campo] || '').trim() !== '';
+        });
+}
+
+function atualizarEnderecoDoadorDoacao() {
+    const valor = Number(document.getElementById('valor').value);
+    const painel = document.getElementById('enderecoDoadorDoacao');
+    const solicitarEndereco = valor >= 1000
+        && document.getElementById('id_doador').value
+        && !enderecoDoadorCompleto(doadorSelecionado);
+
+    painel.hidden = !solicitarEndereco;
+    if (!solicitarEndereco) {
+        Object.keys(camposEnderecoDoacao).forEach(function(id) {
+            const campo = document.getElementById(id);
+            if (campo.classList.contains('campo-invalido')) {
+                limparErroCampo(campo);
+            }
+        });
+    }
+}
+
+Object.keys(camposEnderecoDoacao).forEach(function(id) {
+    document.getElementById(id).addEventListener('input', function() {
+        if (id === 'doacao_cep') {
+            const digitos = this.value.replace(/\D/g, '').slice(0, 8);
+            this.value = digitos.replace(/^(\d{5})(\d)/, '$1-$2');
+        }
+    });
+});
+
+document.getElementById('valor').addEventListener('input', atualizarEnderecoDoadorDoacao);
+document.getElementById('nome_doador').addEventListener('input', function() {
+    doadorSelecionado = null;
+    document.getElementById('id_doador').value = '';
+    Object.keys(camposEnderecoDoacao).forEach(function(id) {
+        document.getElementById(id).value = '';
+    });
+    atualizarEnderecoDoadorDoacao();
+});
+document.getElementById('formCadastro').addEventListener('doacao:doador-selecionado', function(evento) {
+    doadorSelecionado = evento.detail;
+    Object.entries(camposEnderecoDoacao).forEach(function([id, propriedade]) {
+        document.getElementById(id).value = doadorSelecionado[propriedade] || '';
+    });
+    atualizarEnderecoDoadorDoacao();
+});
 
 document.getElementById('btnNovoDoador').addEventListener('click', function() {
     document.getElementById('modalNovoDoador').classList.remove('oculta');
@@ -157,6 +220,9 @@ async function selecionarDoadorNovo(cpfCnpj) {
         campoTexto.value = doador.nome;
         document.getElementById('id_doador').value = doador.id_doador;
         limparErroCampo(campoTexto);
+        document.getElementById('formCadastro').dispatchEvent(new CustomEvent('doacao:doador-selecionado', {
+            detail: doador
+        }));
     } catch (erro) {
         console.error('Erro ao buscar o doador cadastrado:', erro);
     }
@@ -193,6 +259,27 @@ function validarFormulario(form) {
     const campoComprovante = document.getElementById('doc');
     if (campoComprovante.files.length === 0) {
         mostrarErroCampo(campoComprovante, 'Adicione pelo menos um comprovante.', 'vazio');
+    }
+
+    if (Number(campoValor.value) >= 1000 && !enderecoDoadorCompleto(doadorSelecionado)) {
+        const camposObrigatoriosEndereco = [
+            ['doacao_cep', 'Informe um CEP válido.'],
+            ['doacao_logradouro', 'Informe o logradouro do doador.'],
+            ['doacao_numero', 'Informe o número do endereço do doador.'],
+            ['doacao_bairro', 'Informe o bairro do doador.'],
+            ['doacao_cidade', 'Informe a cidade do doador.'],
+            ['doacao_estado', 'Informe o estado do doador.']
+        ];
+
+        camposObrigatoriosEndereco.forEach(function([id, mensagem]) {
+            const campo = document.getElementById(id);
+            const valor = campo.value.trim();
+            if (id === 'doacao_cep' && valor.replace(/\D/g, '').length !== 8) {
+                mostrarErroCampo(campo, mensagem);
+            } else if (id !== 'doacao_cep' && !valor) {
+                mostrarErroCampo(campo, mensagem, 'vazio');
+            }
+        });
     }
 
     const primeiroInvalido = form.querySelector('.campo-invalido');
@@ -337,6 +424,9 @@ function ativarAutocomplete(campoTexto, campoId, lista, itens, chaveId) {
         campoTexto.value = item.nome;
         campoId.value = item[chaveId];
         limparErroCampo(campoTexto);
+        document.getElementById('formCadastro').dispatchEvent(new CustomEvent('doacao:doador-selecionado', {
+            detail: item
+        }));
     }
 
     function escolher(item) {

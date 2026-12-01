@@ -30,20 +30,54 @@ if ($_SERVER["REQUEST_METHOD"] === 'POST') {
         exit;
     }
 
-    $endereco = new Endereco();
-    $endereco->cep         = somenteNumeros($_POST['cep']);
-    $endereco->logradouro  = $_POST['logradouro'] ?? '';
-    $endereco->numero      = $_POST['numero'] ?? '';
-    $endereco->complemento = $_POST['complemento'] ?? '';
-    $endereco->bairro      = $_POST['bairro'] ?? '';
-    $endereco->cidade      = $_POST['cidade'] ?? '';
-    $endereco->estado      = $_POST['estado'] ?? '';
+    $cep         = somenteNumeros($_POST['cep'] ?? '');
+    $logradouro  = trim($_POST['logradouro'] ?? '');
+    $numero      = trim($_POST['numero'] ?? '');
+    $complemento = trim($_POST['complemento'] ?? '');
+    $bairro      = trim($_POST['bairro'] ?? '');
+    $cidade      = trim($_POST['cidade'] ?? '');
+    $estado      = trim($_POST['estado'] ?? '');
 
-    $idEndereco = $endereco->cadastrar();
+    $contextoDoacao = ($_POST['contexto'] ?? '') === 'doacao';
+    $valorDoacao = str_replace(',', '.', trim($_POST['valor_doacao'] ?? ''));
+    $enderecoObrigatorio = !$contextoDoacao
+        || (is_numeric($valorDoacao) && (float) $valorDoacao >= 1000);
 
-    if (!$idEndereco) {
-        echo json_encode(['success' => false, 'message' => 'Erro ao cadastrar o endereço.']);
-        exit;
+    if ($enderecoObrigatorio) {
+        $camposEndereco = [
+            'cep' => [strlen($cep) === 8, 'Informe um CEP válido.'],
+            'logradouro' => [$logradouro !== '', 'Informe o logradouro.'],
+            'numero' => [$numero !== '', 'Informe o número.'],
+            'bairro' => [$bairro !== '', 'Informe o bairro.'],
+            'cidade' => [$cidade !== '', 'Informe a cidade.'],
+            'estado' => [$estado !== '', 'Informe o estado.']
+        ];
+
+        foreach ($camposEndereco as $campo => [$valido, $mensagem]) {
+            if (!$valido) {
+                echo json_encode(['success' => false, 'message' => $mensagem]);
+                exit;
+            }
+        }
+    }
+
+    $enderecoInformado = implode('', [$cep, $logradouro, $numero, $complemento, $bairro, $cidade, $estado]) !== '';
+    $idEndereco = null;
+    if ($enderecoObrigatorio || $enderecoInformado) {
+        $endereco = new Endereco();
+        $endereco->cep         = $cep;
+        $endereco->logradouro  = $logradouro;
+        $endereco->numero      = $numero;
+        $endereco->complemento = $complemento;
+        $endereco->bairro      = $bairro;
+        $endereco->cidade      = $cidade;
+        $endereco->estado      = $estado;
+        $idEndereco = $endereco->cadastrar();
+
+        if (!$idEndereco) {
+            echo json_encode(['success' => false, 'message' => 'Erro ao cadastrar o endereço.']);
+            exit;
+        }
     }
 
     $objDoador->tipo          = $tipo;

@@ -34,6 +34,27 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     const campoDocumento = document.getElementById('cpf_cnpj');
+    const camposEndereco = ['cep', 'logradouro', 'numero', 'bairro', 'cidade', 'estado'];
+    const campoValorDoacao = document.getElementById('valor');
+    const indicadoresEndereco = form.querySelectorAll('.indicador-endereco-obrigatorio');
+
+    function enderecoObrigatorio() {
+        return form.dataset.contexto !== 'doacao'
+            || (campoValorDoacao && Number(campoValorDoacao.value) >= 1000);
+    }
+
+    function atualizarObrigatoriedadeEndereco() {
+        const obrigatorio = enderecoObrigatorio();
+        indicadoresEndereco.forEach(function (indicador) {
+            indicador.hidden = !obrigatorio;
+        });
+    }
+
+    if (campoValorDoacao && form.dataset.contexto === 'doacao') {
+        campoValorDoacao.addEventListener('input', atualizarObrigatoriedadeEndereco);
+        atualizarObrigatoriedadeEndereco();
+    }
+
     if (campoDocumento) {
         campoDocumento.addEventListener('blur', function () {
             verificarDocumentoRepetido(this);
@@ -80,6 +101,9 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     form.addEventListener('submit', async function(e) {
         e.preventDefault();
+        document.getElementById('valor_doacao_doador').value =
+            form.dataset.contexto === 'doacao' && campoValorDoacao ? campoValorDoacao.value : '';
+        const exigirEndereco = enderecoObrigatorio();
 
     // Seleciona todos os inputs do formulário que não sejam hidden
     const inputs = form.querySelectorAll('input:not([type="hidden"])');
@@ -112,6 +136,13 @@ document.addEventListener('DOMContentLoaded', function() {
         const estaVisivel = input.offsetParent !== null;
 
         if (estaVisivel) {
+            if (camposEndereco.includes(input.id) && !exigirEndereco) {
+                if (input.classList.contains('campo-invalido')) {
+                    limparErroCampo(input);
+                }
+                continue;
+            }
+
             const valorTratado = input.value.trim();
 
             // Ignora o campo de complemento, pois ele é opcional
@@ -205,6 +236,9 @@ function voltarSelecaoDoador() {
 }
 
 async function enviarCadastroDoador(form) {
+    const campoValorDoacao = document.getElementById('valor');
+    document.getElementById('valor_doacao_doador').value =
+        form.dataset.contexto === 'doacao' && campoValorDoacao ? campoValorDoacao.value : '';
     const formData = new FormData(form);
 
     try {

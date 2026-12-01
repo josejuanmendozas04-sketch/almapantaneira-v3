@@ -150,6 +150,41 @@ echo loadHeader("Cadastro De Doações - Alma Pantaneira", $scriptsPagina); ?>
             <tbody id="listaComprovantes"></tbody>
         </table>
     </div>
+    <div class="form-section endereco-doador-doacao" id="enderecoDoadorDoacao" hidden>
+        <h2>Endereço do doador</h2>
+        <p>Obrigatório para doações a partir de R$ 1.000,00.</p>
+        <div class="form-grid-3">
+            <div class="form-field">
+                <label for="doacao_cep" class="campo-obrigatorio">CEP</label>
+                <input type="text" id="doacao_cep" name="endereco_cep" placeholder="99999-999">
+            </div>
+            <div class="form-field">
+                <label for="doacao_logradouro" class="campo-obrigatorio">Logradouro</label>
+                <input type="text" id="doacao_logradouro" name="endereco_logradouro" maxlength="150">
+            </div>
+            <div class="form-field">
+                <label for="doacao_numero" class="campo-obrigatorio">Número</label>
+                <input type="text" id="doacao_numero" name="endereco_numero" maxlength="10">
+            </div>
+            <div class="form-field">
+                <label for="doacao_complemento">Complemento</label>
+                <input type="text" id="doacao_complemento" name="endereco_complemento" maxlength="150">
+            </div>
+            <div class="form-field">
+                <label for="doacao_bairro" class="campo-obrigatorio">Bairro</label>
+                <input type="text" id="doacao_bairro" name="endereco_bairro" maxlength="150">
+            </div>
+            <div class="form-field">
+                <label for="doacao_cidade" class="campo-obrigatorio">Cidade</label>
+                <input type="text" id="doacao_cidade" name="endereco_cidade" maxlength="150">
+            </div>
+            <div class="form-field">
+                <label for="doacao_estado" class="campo-obrigatorio">Estado</label>
+                <input type="text" id="doacao_estado" name="endereco_estado" maxlength="50">
+            </div>
+        </div>
+    </div>
+
     <div class="form-actions">
       <button type="button" class="btn-secondary" onclick="confirmarCancelar()">Cancelar</button>
       <button type="submit" id="salvar" name="salvar" class="btn-primary">Salvar</button>
@@ -210,6 +245,7 @@ echo loadHeader("Cadastro De Doações - Alma Pantaneira", $scriptsPagina); ?>
             <h2>Novo doador</h2>
             <button type="button" id="btnFecharModalDoador" class="modal-close">&times;</button>
         </div>
+        <?php $formDoadorContexto = 'doacao'; ?>
         <?php require "../components/form-doador.php"; ?>
     </div>
 </div>

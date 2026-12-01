@@ -72,6 +72,24 @@ class Doador {
         return $db->select();
     }
 
+    public function listarTodosComEndereco() {
+        $db = new Database('doador');
+        $res = $db->execute(
+            'SELECT d.*, e.cep, e.logradouro, e.numero, e.complemento, e.bairro, e.cidade, e.estado
+             FROM doador d
+             LEFT JOIN endereco e ON e.id_endereco = d.id_endereco'
+        );
+        return $res ? $res->fetchAll(PDO::FETCH_ASSOC) : [];
+    }
+
+    public function atualizarEndereco($idDoador, $idEndereco) {
+        $db = new Database('doador');
+        return $db->execute(
+            'UPDATE doador SET id_endereco = ? WHERE id_doador = ?',
+            [(int) $idEndereco, (int) $idDoador]
+        ) !== false;
+    }
+
     public function buscar_doador_com_endereco($id_doador) {
         $db = new Database('doador');
         $res = $db->execute(

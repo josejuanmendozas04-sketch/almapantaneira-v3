@@ -3,6 +3,10 @@
     border-color: var(--vermelho);
 }
 
+#enderecoDoadorDoacao[hidden] {
+    display: none;
+}
+
 .label-with-button {
     display: flex;
     align-items: center;
